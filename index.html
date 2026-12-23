@@ -194,6 +194,8 @@ textarea.copy{width:100%;min-height:150px;border:1px solid var(--line);backgroun
 .toast.show{opacity:1}
 @media (prefers-reduced-motion: reduce){.scrim,.sheet,.toast{transition:none}}
 
+/* iOS 26 opens an installed app one status bar short (WebKit 301108); a page as tall as the screen makes it full height */
+@media (display-mode:standalone){html{height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}}
 /* accounts */
 h1{flex:1;min-width:0}h1 svg{display:block;height:38px;max-width:100%}
 .dock{padding:0 0 env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line)}
