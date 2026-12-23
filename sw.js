@@ -1,5 +1,5 @@
 /* AccTick: offline copy. Change CACHE when any file changes. Other apps live on the same address, so only caches starting with "acctick-" are deleted. */
-var CACHE = "acctick-v2";
+var CACHE = "acctick-v3";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./acctick-180.png", "./acctick-192.png", "./acctick-512.png", "./acctick-maskable-512.png"];
 
 self.addEventListener("install", function (e) {

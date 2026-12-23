@@ -206,6 +206,7 @@ h1{flex:1;min-width:0}h1 svg{display:block;height:38px;max-width:100%}
 .chips{margin-top:14px}.segbtn{min-height:44px;padding:7px 14px}.segs label{min-height:44px;display:inline-flex;align-items:center}.segbtn .num{opacity:.75;font-size:13px}.dash{border-style:dashed;color:var(--accent);background:none}
 .fill.okf{background:var(--ok)}.dl{margin:6px 0 0}.dl>div{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;border-bottom:1px solid var(--line);padding:6px 0}.dl dt{color:var(--muted);font-size:14px;flex:none}.dl dd{margin:0;font-weight:600;text-align:end;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px}
 .cp{border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;min-height:44px;padding:0 12px;font-size:14px;font-weight:600;flex:none}.vh{font-size:14px;margin:18px 0 8px}.x,.hb{width:44px;height:44px}.pwbox{border:1px solid var(--line);border-radius:14px;padding:2px 12px 14px;margin-top:14px}.mrow{min-height:44px;align-items:center}
+.pen{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin:-10px 0;margin-inline-end:-12px;border:0;background:none;color:var(--accent);font-size:14px;font-weight:600}.pen svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#secScrim .danger{height:auto;min-height:48px}.danger[data-armed="1"]{color:var(--bg)}
 .em{align-self:flex-start}.tabs button{min-height:44px}.stat .k,.pill,.when .m,.msum small,.hint{font-size:13px}.example .tag{font-size:12px}
 </style>
 </head>
@@ -248,7 +249,7 @@ h1{flex:1;min-width:0}h1 svg{display:block;height:38px;max-width:100%}
 
 <div class="scrim" id="viewScrim" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vTitle"><div class="grip"></div><div class="shead"><h2 id="vTitle"></h2><button type="button" class="x" data-close="viewScrim" data-ta="close">×</button></div><div id="vBody"></div><div class="actions"><button type="button" class="primary" id="vEdit" data-t="editWord"></button></div></div></div>
 
-<div class="scrim" id="secScrim" hidden><form class="sheet" id="secForm" novalidate role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="grip"></div><div class="shead"><h2 id="sTitle"></h2><button type="button" class="x" data-close="secScrim" data-ta="close">×</button></div><div class="field"><label for="s-name" data-t="secLbl"></label><input id="s-name" maxlength="30" autocomplete="off" data-tp="phSec"></div><p class="err" id="secErr" role="alert"></p><div class="actions"><button type="submit" class="primary" data-t="save"></button><button type="button" class="danger" id="secDel" data-t="del"></button></div></form></div>
+<div class="scrim" id="secScrim" hidden><form class="sheet" id="secForm" novalidate role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="grip"></div><div class="shead"><h2 id="sTitle"></h2><button type="button" class="x" data-close="secScrim" data-ta="close">×</button></div><div class="field"><label for="s-ar" data-t="secAr"></label><input id="s-ar" dir="rtl" maxlength="30" autocomplete="off" placeholder="بنوك"></div><div class="field"><label for="s-en" data-t="secEn"></label><input id="s-en" dir="ltr" maxlength="30" autocomplete="off" placeholder="Banks"><p class="hint" data-t="secHint"></p></div><div class="pwbox" id="secMove" hidden><div class="field"><label for="s-to" id="secMoveMsg"></label><select id="s-to"></select></div></div><p class="err" id="secErr" role="alert"></p><div class="actions"><button type="submit" class="primary" data-t="save"></button><button type="button" class="danger" id="secDel"></button></div></form></div>
 
 <div class="scrim" id="accScrim" hidden><form class="sheet" id="accForm" novalidate role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="grip"></div><div class="shead"><h2 id="aTitle"></h2><button type="button" class="x" data-close="accScrim" data-ta="close">×</button></div>
   <div class="field"><label for="a-name" data-t="aName"></label><input id="a-name" maxlength="60" autocomplete="off" data-tp="phAcc"></div>
@@ -393,7 +394,7 @@ var T = {
     aName:"اسم الحساب", phAcc:"مثلاً: فيسبوك، جيميل الأساسي", aSec:"القسم", aEmail:"الإيميل", aEmailL:"الإيميل أو الرقم المسجل بيه", phEmail:"name@example.com", aOpen:"بيفتح بـ", aKept:"الباسورد محفوظ في", aHint:"إشارة للباسورد", phHint:"مثلاً: بتاع الشغل القديم", hHint:"كلمة تفكّرك إنت بس. ما تكتبش الباسورد ولا جزء منه.", aTfa:"التحقق بخطوتين", notSet:"مش متحدد",
     newAcc:"حساب جديد", editAcc:"تعديل الحساب", editWord:"تعديل", vSubs:"الاشتراكات المربوطة بيه", copyWord:"نسخ", copiedMail:"الإيميل اتنسخ", copyNo:"النسخ مش متاح هنا",
     errAcc:"اكتب اسم الحساب.", errHint:"ده شكله باسورد فعلي. اكتب إشارة تفكّرك بس، من غير أي جزء منه.", fLink:"مربوط بحساب", noLink:"مش مربوط",
-    secLbl:"اسم القسم", phSec:"مثلاً: بنوك", newSecT:"قسم جديد", editSec:"تعديل القسم", errSec:"اكتب اسم القسم.", secExists:"القسم ده موجود.", secUsed:"القسم فيه حسابات. انقلها لقسم تاني الأول.", secLast:"لازم يفضل قسم واحد على الأقل.", sSecs:"أقسام الحسابات", sSecsHint:"دوس على القسم عشان تغيّر اسمه أو تمسحه.",
+    secAr:"الاسم بالعربي", secEn:"الاسم بالإنجليزي", secHint:"كل اسم بيظهر مع لغته. لو كتبت واحد بس، هيظهر في اللغتين.", delSec:"مسح القسم", moveDel:"انقلهم وامسح القسم", pickSec:"اختار القسم", pickSecErr:"اختار القسم اللي الحسابات هتتنقل له.", secMoveMsg:function(n){ return "القسم فيه "+n+". تتنقل لأنهي قسم؟"; }, newSecT:"قسم جديد", editSec:"تعديل القسم", errSec:"اكتب اسم القسم.", secExists:"القسم ده موجود.", secLast:"لازم يفضل قسم واحد على الأقل.", sSecs:"أقسام الحسابات", sSecsHint:"دوس على القسم عشان تغيّر اسمه أو تمسحه.",
     appName:"AccTick",
     perMonth:"بتدفع في الشهر تقريبًا",
     perYear:function(v){ return "يعني حوالي "+v+" في السنة"; },
@@ -461,7 +462,7 @@ var T = {
     aName:"Account name", phAcc:"Facebook, main Gmail", aSec:"Section", aEmail:"E-mail", aEmailL:"E-mail or number it's on", phEmail:"name@example.com", aOpen:"Opens with", aKept:"Password is kept in", aHint:"Password hint", phHint:"The one from the old job", hHint:"A word that reminds only you. Never the password or any part of it.", aTfa:"Two-step verification", notSet:"Not set",
     newAcc:"New account", editAcc:"Edit account", editWord:"Edit", vSubs:"Linked subscriptions", copyWord:"Copy", copiedMail:"E-mail copied", copyNo:"Copying isn't available here",
     errAcc:"Enter the account name.", errHint:"That looks like a real password. Write a reminder only, with no part of it.", fLink:"Linked account", noLink:"Not linked",
-    secLbl:"Section name", phSec:"Banks", newSecT:"New section", editSec:"Edit section", errSec:"Enter the section name.", secExists:"That section already exists.", secUsed:"This section has accounts. Move them first.", secLast:"Keep at least one section.", sSecs:"Account sections", sSecsHint:"Tap a section to rename or delete it.",
+    secAr:"Arabic name", secEn:"English name", secHint:"Each name shows with its language. If you write only one, it shows in both.", delSec:"Delete section", moveDel:"Move them and delete", pickSec:"Choose a section", pickSecErr:"Choose where the accounts should go.", secMoveMsg:function(n){ return "This section has "+n+". Move to which section?"; }, newSecT:"New section", editSec:"Edit section", errSec:"Enter the section name.", secExists:"That section already exists.", secLast:"Keep at least one section.", sSecs:"Account sections", sSecsHint:"Tap a section to rename or delete it.",
     appName:"AccTick",
     perMonth:"You pay about this a month",
     perYear:function(v){ return "That's about "+v+" a year"; },
@@ -1015,7 +1016,17 @@ var OPENS=["pw","apple","google","phone","pass","other"], KEEPS=["apple","google
 var OI={pw:'<path d="M14.5 9.500a4 4 0 1 0-3.3 3.900L13 15.200h2v2h2v2h3v-3l-5.8-5.8"/><path d="M9.8 8.700h.01" stroke-width="2.6"/>',apple:'<path d="M14 4h4.500a1.5 1.5 0 0 1 1.5 1.500v13a1.5 1.5 0 0 1-1.5 1.500H14M10 8l4 4-4 4M14 12H4"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',pass:'<path d="M12 11v3.500c0 2-.5 3.5-1.2 5M8.5 18c.5-1.2.8-2.5.8-4v-2.500a2.7 2.7 0 0 1 5.4 0v2c0 2.3-.3 4.2-1 6M5.8 15c.2-.8.3-1.7.3-2.800V11.500a5.9 5.9 0 0 1 11.8 0V14c0 1.3-.1 2.5-.3 3.600M6 6.200a8.5 8.5 0 0 1 12 0"/>',other:'<circle cx="12" cy="12" r="8"/><path d="M9.8 9.800a2.3 2.3 0 1 1 3.3 2.100c-.7.3-1.1.8-1.1 1.600M12 16.500h.01"/>'};
 OI.google=OI.apple;
 function ico(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
-function secLabel(s){ var m=/^d(\d)$/.exec(s.id); return m&&(T.ar.secs[m[1]]===s.name||T.en.secs[m[1]]===s.name)?L().secs[m[1]]:s.name; }
+/* a section carries both names; `name` stays for older backups */
+var PAIRS="الأساسية|Essentials;أساسية|Essentials;الأساسيات|Essentials;تسوق|Shopping;التسوق|Shopping;خدمات|Services;الخدمات|Services;ترفيه|Entertainment;تلفزيون وترفيه|Tv&Fun;موسيقى وكتب صوتية|Music&Audio Books;موسيقى|Music;كتب|Books;حسابات حكومية|Government accounts;حكومة|Government;بنوك|Banks;بنك|Bank;شغل|Work;عمل|Work;ألعاب|Games;سوشيال|Social;سوشيال ميديا|Social media;تواصل|Social;دراسة|Study;تعليم|Education;صحة|Health;سفر|Travel;عيلة|Family;العيلة|Family;البيت|Home;بيت|Home;مواصلات|Transport;أكل|Food;اتصالات|Telecom;مواقع|Websites;ذكاء اصطناعي|AI;تصميم|Design;رياضة|Sports;أخبار|News;مهم|Important;تاني|Other;أخرى|Other".split(";").map(function(p){ return p.split("|"); });
+function normN(s){ return String(s||"").trim().toLowerCase().replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\s*&\s*/g,"&").replace(/\s+/g," "); }
+function otherName(n,to){ var k=normN(n), from=to==="en"?"ar":"en", r=""; if(!k) return "";
+  T[from].secs.forEach(function(x,i){ if(!r&&normN(x)===k) r=T[to].secs[i]; });
+  PAIRS.forEach(function(p){ if(!r&&normN(p[from==="ar"?0:1])===k) r=p[to==="ar"?0:1]; }); return r; }
+function mkSec(id,ar,en){ ar=String(ar||"").trim().slice(0,30); en=String(en||"").trim().slice(0,30); if(!ar) ar=otherName(en,"ar"); if(!en) en=otherName(ar,"en"); return {id:id,name:ar||en,ar:ar,en:en}; }
+function cleanSec(s){ if(!s||!s.id) return null; var n=String(s.name||"").trim(), a=typeof s.ar==="string"?s.ar:"", e=typeof s.en==="string"?s.en:"";
+  if(!a.trim()&&!e.trim()){ if(!n) return null; if(/[\u0600-\u06FF]/.test(n)) a=n; else e=n; } return mkSec(String(s.id).slice(0,40),a,e); }
+function secLabel(s){ return state.lang==="en"?s.en||s.ar:s.ar||s.en; }
+function secHead(s,n){ return '<h2><span><bdi dir="auto">'+esc(secLabel(s))+'</bdi> <span class="num">'+n+'</span></span><button type="button" class="pen" data-editsec="'+esc(s.id)+'" aria-label="'+esc(L().editSec+": "+secLabel(s))+'">'+ico('<path d="M4 20l1-4.200L16.2 4.600a1.9 1.9 0 0 1 2.7 0l.5.500a1.9 1.9 0 0 1 0 2.700L8.2 19 4 20z"/><path d="M14.5 6.300l3.2 3.2"/>')+'<span>'+esc(L().editWord)+'</span></button></h2>'; }
 function secName(id){ var r=""; state.secs.forEach(function(s){ if(s.id===id) r=secLabel(s); }); return r; }
 function findAcc(id){ return state.accs.filter(function(a){ return a.id===id; })[0]||null; }
 function subsOf(id){ return state.items.filter(function(i){ return i.acc===id; }); }
@@ -1026,9 +1037,9 @@ function cleanAcc(x){
   return {id:String(x.id||newId()).slice(0,40), name:name, sec:String(x.sec||"").slice(0,40), email:String(x.email||"").trim().slice(0,80), open:o,
     kept:KEEPS.indexOf(x.kept)>=0?x.kept:"", hint:String(x.hint||"").trim().slice(0,80), tfa:x.tfa===true?true:x.tfa===false?false:null, note:String(x.note||"").trim().slice(0,140)};
 }
-function defSecs(){ return L().secs.map(function(n,i){ return {id:"d"+i, name:n}; }); }
+function defSecs(){ return T.ar.secs.map(function(n,i){ return mkSec("d"+i,n,T.en.secs[i]); }); }
 function adoptAccs(data){
-  if(Array.isArray(data.secs)) state.secs=data.secs.map(function(s){ return s&&s.id&&String(s.name||"").trim()?{id:String(s.id).slice(0,40),name:String(s.name).trim().slice(0,30)}:null; }).filter(Boolean).slice(0,30);
+  if(Array.isArray(data.secs)) state.secs=data.secs.map(cleanSec).filter(Boolean).slice(0,30);
   if(!state.secs.length) state.secs=defSecs();
   if(Array.isArray(data.accs)) state.accs=data.accs.map(cleanAcc).filter(Boolean);
   state.accs.forEach(function(a){ if(!secName(a.sec)) a.sec=state.secs[0].id; });
@@ -1060,9 +1071,10 @@ function renderAccs(){
     state.secs.map(function(s){ var n=state.accs.filter(function(a){ return a.sec===s.id; }).length; return '<button type="button" class="segbtn" data-sec="'+esc(s.id)+'" aria-pressed="'+(state.sec===s.id)+'"><bdi dir="auto">'+esc(secLabel(s))+'</bdi> <span class="num">'+n+'</span></button>'; }).join("")+
     '<button type="button" class="segbtn dash" data-newsec="1">'+esc(l.newSec)+'</button></div>';
   var rows=state.sec?state.accs.filter(function(a){ return a.sec===state.sec; }):state.accs;
-  if(!rows.length) return chips+'<div class="empty"><p>'+esc(state.accs.length?l.secEmpty:l.accEmpty)+'</p></div>';
-  if(state.sec) return chips+'<div class="list" style="margin-top:14px">'+accSort(rows).map(accCard).join("")+'</div>';
-  return chips+state.secs.map(function(s){ var r=accSort(rows.filter(function(a){ return a.sec===s.id; })); return r.length?'<section class="group"><h2><span>'+esc(secLabel(s))+'</span><span class="num">'+r.length+'</span></h2><div class="list">'+r.map(accCard).join("")+'</div></section>':''; }).join("");
+  var cur=state.secs.filter(function(s){ return s.id===state.sec; })[0];
+  if(!rows.length) return chips+(cur?'<section class="group">'+secHead(cur,0)+'</section>':'')+'<div class="empty"><p>'+esc(state.accs.length?l.secEmpty:l.accEmpty)+'</p></div>';
+  if(state.sec) return chips+'<section class="group">'+secHead(cur,rows.length)+'<div class="list">'+accSort(rows).map(accCard).join("")+'</div></section>';
+  return chips+state.secs.map(function(s){ var r=accSort(rows.filter(function(a){ return a.sec===s.id; })); return r.length?'<section class="group">'+secHead(s,r.length)+'<div class="list">'+r.map(accCard).join("")+'</div></section>':''; }).join("");
 }
 function renderByEmail(){
   var l=L(), g={}, order=[];
@@ -1114,7 +1126,9 @@ function openAcc(a){
 /* one long word mixing letters with digits or symbols is almost surely a real password */
 function looksLikePass(s){ s=String(s||"").trim(); return s.split(/\s+/).some(function(w){ return w.length>=7 && /[A-Za-z\u0600-\u06FF]/.test(w) && /[\d!@#$%^&*_+=?~\-]/.test(w) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(w); }); }
 function fillAccSelect(sel){ $("f-acc").innerHTML='<option value="">'+esc(L().noLink)+'</option>'+accSort(state.accs).map(function(a){ return '<option value="'+esc(a.id)+'">'+esc(a.name+(a.email?" · "+a.email:""))+'</option>'; }).join(""); $("f-acc").value=sel&&findAcc(sel)?sel:""; $("accField").hidden=!state.accs.length; $("acctText").hidden=!!$("f-acc").value; }
-function openSec(s){ state.editSec=s?s.id:null; $("sTitle").textContent=s?L().editSec:L().newSecT; $("s-name").value=s?secLabel(s):""; $("secErr").textContent=""; $("secDel").hidden=!s; openScrim("secScrim"); setTimeout(function(){ $("s-name").focus(); },80); }
+function openSec(s){ state.editSec=s?s.id:null; $("sTitle").textContent=s?L().editSec:L().newSecT; $("s-ar").value=s?s.ar:""; $("s-en").value=s?s.en:""; $("secErr").textContent=""; $("secMove").hidden=true;
+  var d=$("secDel"); d.hidden=!s; d.removeAttribute("data-armed"); d.textContent=L().delSec; openScrim("secScrim"); if(!s) setTimeout(function(){ $(state.lang==="en"?"s-en":"s-ar").focus(); },80); }
+[["s-ar","s-en","en"],["s-en","s-ar","ar"]].forEach(function(p){ $(p[0]).addEventListener("change",function(){ if(!$(p[1]).value.trim()) $(p[1]).value=otherName($(p[0]).value,p[2]); }); });
 function renderSecList(){ $("secList").innerHTML=state.secs.map(function(s){ return '<button type="button" class="segbtn" data-editsec="'+esc(s.id)+'"><bdi dir="auto">'+esc(secLabel(s))+'</bdi></button>'; }).join("")+'<button type="button" class="segbtn dash" data-newsec="1">'+esc(L().newSec)+'</button>'; }
 /* one sheet at a time: close what is open, then go on */
 function swap(from,f){ var s=$(from); s.classList.remove("open"); s.hidden=true; f(); }
@@ -1122,7 +1136,7 @@ document.addEventListener("click",function(e){
   var t=e.target.closest("[data-acc]"); if(t){ var a=findAcc(t.getAttribute("data-acc")); if(a) openView(a); return; }
   t=e.target.closest("[data-sec]"); if(t){ state.sec=t.getAttribute("data-sec"); render(); return; }
   t=e.target.closest("[data-newsec]"); if(t){ if(!$("setScrim").hidden) swap("setScrim",function(){ openSec(null); }); else openSec(null); return; }
-  t=e.target.closest("[data-editsec]"); if(t){ var s=state.secs.filter(function(x){ return x.id===t.getAttribute("data-editsec"); })[0]; swap("setScrim",function(){ openSec(s); }); return; }
+  t=e.target.closest("[data-editsec]"); if(t){ var s=state.secs.filter(function(x){ return x.id===t.getAttribute("data-editsec"); })[0]; if(!$("setScrim").hidden) swap("setScrim",function(){ openSec(s); }); else openSec(s); return; }
   t=e.target.closest("[data-sect]"); if(t){ state.sect=t.getAttribute("data-sect"); render(); window.scrollTo(0,0); return; }
   t=e.target.closest("[data-aview]"); if(t){ state.aview=t.getAttribute("data-aview"); render(); return; }
   if(e.target.id==="cpMail"){ var m=findAcc(state.viewing); try{ navigator.clipboard.writeText(m.email).then(function(){ toast(L().copiedMail); },function(){ toast(L().copyNo); }); }catch(x){ toast(L().copyNo); } }
@@ -1149,15 +1163,19 @@ $("accDel").addEventListener("click",function(){
   closeScrim("accScrim"); if(saveData()) toast(L().deleted(a.name)); render();
 });
 $("secForm").addEventListener("submit",function(e){
-  e.preventDefault(); var n=$("s-name").value.trim().slice(0,30), id=state.editSec; if(!n){ $("secErr").textContent=L().errSec; return; }
-  if(state.secs.some(function(s){ return s.id!==id&&s.name.toLowerCase()===n.toLowerCase(); })){ $("secErr").textContent=L().secExists; return; }
-  if(id) state.secs.forEach(function(s){ if(s.id===id) s.name=n; }); else { var s={id:newId(),name:n}; state.secs.push(s); state.sec=s.id; }
-  closeScrim("secScrim"); saveData(); render();
+  e.preventDefault(); var id=state.editSec, n=mkSec(id||newId(),$("s-ar").value,$("s-en").value); if(!n.name){ $("secErr").textContent=L().errSec; return; }
+  if(state.secs.some(function(s){ return s.id!==id&&((n.ar&&normN(s.ar)===normN(n.ar))||(n.en&&normN(s.en)===normN(n.en))); })){ $("secErr").textContent=L().secExists; return; }
+  if(id) state.secs=state.secs.map(function(s){ return s.id===id?n:s; }); else { state.secs.push(n); state.sec=n.id; }
+  closeScrim("secScrim"); if(saveData()) toast(id?L().savedMsg:L().added(secLabel(n))); render();
 });
 $("secDel").addEventListener("click",function(){
-  var id=state.editSec; if(state.accs.some(function(a){ return a.sec===id; })){ $("secErr").textContent=L().secUsed; return; }
+  var id=state.editSec, b=$("secDel"), nm=secName(id), mine=state.accs.filter(function(a){ return a.sec===id; });
   if(state.secs.length<2){ $("secErr").textContent=L().secLast; return; }
-  state.secs=state.secs.filter(function(s){ return s.id!==id; }); if(state.sec===id) state.sec=""; closeScrim("secScrim"); saveData(); render();
+  if(b.getAttribute("data-armed")!=="1"){ b.setAttribute("data-armed","1"); $("secErr").textContent="";
+    if(mine.length){ $("secMoveMsg").textContent=L().secMoveMsg(L().accCount(mine.length)); $("s-to").innerHTML='<option value="">'+esc(L().pickSec)+'</option>'+state.secs.filter(function(s){ return s.id!==id; }).map(function(s){ return '<option value="'+esc(s.id)+'">'+esc(secLabel(s))+'</option>'; }).join(""); $("secMove").hidden=false; b.textContent=L().moveDel; $("secMove").scrollIntoView({block:"nearest"}); }
+    else b.textContent=L().delConfirm; return; }
+  var to=$("s-to").value; if(mine.length){ if(!secName(to)||to===id){ $("secErr").textContent=L().pickSecErr; return; } mine.forEach(function(a){ a.sec=to; }); }
+  state.secs=state.secs.filter(function(s){ return s.id!==id; }); if(state.sec===id) state.sec=""; closeScrim("secScrim"); if(saveData()) toast(L().deleted(nm)); render();
 });
 ["viewScrim","accScrim","secScrim"].forEach(function(id){ $(id).addEventListener("click",function(e){ if(e.target===$(id)) closeScrim(id); }); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") ["viewScrim","accScrim","secScrim"].forEach(closeScrim); });
